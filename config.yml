@@ -1,0 +1,71 @@
+timeframe: "1m"
+timeframe_trend: "5m"
+lookback_candles: 300
+lookback_trend: 300
+poll_interval_sec: 5
+
+symbols:
+  - "EGLD/USDT"
+  - "BTT/USDT"
+  - "IOTA/USDT"
+  - "XDC/USDT"
+  - "LRC/USDT"
+  - "ENJ/USDT"
+  - "DASH/USDT"
+  - "MBOX/USDT"
+  - "MNDE/USDT"
+  - "OAS/USDT"
+  - "AURORA/USDT"
+
+logging:
+  level: "DEBUG"
+  file: "logs/bot.log"
+  rotate_mb: 5
+  backups: 3
+
+fees:
+  taker_bps: 20
+  maker_bps: 0
+  slippage_bps: 5
+
+strategy:
+  # SL/TP и частичный выход
+  atr_period: 14
+  atr_mult_sl: 2.0
+  atr_mult_tp: 3.0
+  partial_tp_atr: 1.5
+
+  # Тренд на 5m
+  supertrend_period: 10
+  supertrend_mult: 3.0
+  adx_period: 14
+  adx_min: 20.0
+
+  # Вход на 1m
+  donchian_period: 20
+  require_retest: true   # ретест уровня пробоя в текущей свече
+
+filters:
+  trend:
+    enabled: true
+  volatility:
+    enabled: true
+    atr_pct_min: 0.001   # смягчено
+
+risk:
+  risk_per_trade_pct: 0.02
+  min_quote_usd: 10
+  max_open_positions: 5
+
+session:
+  max_trades_per_hour: 15
+  max_trades_per_day: 60
+  max_daily_loss_usd: 10
+
+trading:
+  enabled: true
+  dry_run: false
+
+misc:
+  cooldown_bars: 2
+  backoff_sec: 10
